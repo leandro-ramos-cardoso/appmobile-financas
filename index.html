@@ -1,0 +1,288 @@
+
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Finanças Pro</title>
+
+  <!-- PWA / iOS -->
+  <meta name="theme-color" content="#1a422d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Finanças Pro">
+
+  <!-- Manifest embutido -->
+  <link rel="manifest" href='data:application/json,{
+    "name":"Finanças Pro",
+    "short_name":"Finanças",
+    "start_url":".",
+    "display":"standalone",
+    "background_color":"#151d19",
+    "theme_color":"#1a422d",
+    "icons":[
+      {
+        "src":"https://cdn-icons-png.flaticon.com/512/2331/2331940.png",
+        "sizes":"192x192",
+        "type":"image/png"
+      },
+      {
+        "src":"https://cdn-icons-png.flaticon.com/512/2331/2331940.png",
+        "sizes":"512x512",
+        "type":"image/png"
+      }
+    ]
+  }'>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700" rel="stylesheet"/>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#1a422d",
+            "background-light": "#f6f8f7",
+            "background-dark": "#151d19"
+          },
+          fontFamily: {
+            display: ["Inter"]
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Persistência Local -->
+  <script>
+    const STORAGE_KEY = "financas_pro_data";
+
+    function getData() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+        saldo: 5240,
+        transacoes: []
+      };
+    }
+
+    function saveData(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function addTransacao(descricao, valor, tipo) {
+      const data = getData();
+
+      data.transacoes.push({
+        descricao,
+        valor,
+        tipo,
+        data: new Date().toISOString()
+      });
+
+      data.saldo += tipo === "entrada" ? valor : -valor;
+
+      saveData(data);
+    }
+
+    function limparDados() {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+  </script>
+
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+<!-- Header Section -->
+<header class="flex items-center justify-between p-4 bg-background-light dark:bg-background-dark">
+  <div class="flex items-center gap-3">
+    <div class="size-10 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden border border-primary/20">
+      <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP5G7P-mIgTInB4Fzrk9933duk--XHJMMZou_rqGUIVYy4ecPwByqATQ4_REXtpZFJ_O91vHRz9ePm-PJw0eXUsIFTkU5HYLJ_Iv7MEufnK8WIKwLELWoFnWA3RMTNcGxxQ-amReozg5F5Np9KbJ3xSw1H3iYsTK7WVA4tTDIl-wsDCtcVkgLohT20JM8VfgJiehWdHpJwUgXE4ypVc2PLBMkhf9AAEZWyfiIDu63MQYDGUdJDKveaGInSBQ7Da_Z0fp-zLrCmVDk"/>
+    </div>
+    <div>
+      <p class="text-xs text-primary/70 font-medium">Bem-vindo de volta,</p>
+      <h1 class="text-base font-bold">Olá, Usuário</h1>
+    </div>
+  </div>
+</header>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Header Section -->
+<header class="flex items-center justify-between p-4 bg-background-light dark:bg-background-dark">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden border border-primary/20">
+<img alt="Profile Picture" class="w-full h-full object-cover" data-alt="User profile avatar smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP5G7P-mIgTInB4Fzrk9933duk--XHJMMZou_rqGUIVYy4ecPwByqATQ4_REXtpZFJ_O91vHRz9ePm-PJw0eXUsIFTkU5HYLJ_Iv7MEufnK8WIKwLELWoFnWA3RMTNcGxxQ-amReozg5F5Np9KbJ3xSw1H3iYsTK7WVA4tTDIl-wsDCtcVkgLohT20JM8VfgJiehWdHpJwUgXE4ypVc2PLBMkhf9AAEZWyfiIDu63MQYDGUdJDKveaGInSBQ7Da_Z0fp-zLrCmVDk"/>
+</div>
+<div>
+<p class="text-xs text-primary/70 dark:text-primary/50 font-medium">Bem-vindo de volta,</p>
+<h1 class="text-base font-bold">Olá, Usuário</h1>
+</div>
+</div>
+<button class="relative p-2 rounded-lg hover:bg-primary/5 text-primary">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 flex h-2 w-2 rounded-full bg-red-500 border-2 border-background-light"></span>
+</button>
+</header>
+<main class="flex-1 overflow-y-auto px-4 pb-24">
+<!-- Balance Card -->
+<div class="mt-4 p-6 bg-primary rounded-xl shadow-lg relative overflow-hidden group">
+<div class="absolute -right-8 -top-8 size-32 bg-white/5 rounded-full blur-2xl group-hover:bg-white/10 transition-colors"></div>
+<p class="text-white/70 text-sm font-medium">Saldo Atual</p>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="text-white/80 text-lg font-medium">R$</span>
+<h2 class="text-white text-3xl font-bold tracking-tight">5.240,00</h2>
+</div>
+<div class="mt-6 flex justify-between items-center">
+<div class="flex flex-col">
+<span class="text-white/60 text-[10px] uppercase tracking-wider">Gasto Mensal</span>
+<span class="text-white font-semibold">R$ 1.842,50</span>
+</div>
+<button class="bg-white/20 hover:bg-white/30 text-white px-3 py-1.5 rounded-lg text-xs font-medium backdrop-blur-sm transition-all">
+                    Ver Extrato
+                </button>
+</div>
+</div>
+<!-- Action Button -->
+<div class="mt-6">
+<button class="w-full bg-primary hover:bg-primary/90 text-white flex items-center justify-center gap-2 h-14 rounded-xl font-bold shadow-md shadow-primary/20 transition-transform active:scale-95">
+<span class="material-symbols-outlined">add_circle</span>
+                Adicionar Transação
+            </button>
+</div>
+<!-- Category Analysis (Chart Simulation) -->
+<section class="mt-8">
+<h3 class="text-lg font-bold mb-4">Gastos por Categoria</h3>
+<div class="bg-white dark:bg-primary/5 border border-primary/10 rounded-xl p-6 flex items-center gap-8">
+<!-- Donut Chart Simulation -->
+<div class="relative size-32 shrink-0">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<circle class="stroke-slate-100 dark:stroke-slate-800" cx="18" cy="18" fill="none" r="16" stroke-width="4"></circle>
+<circle class="stroke-primary" cx="18" cy="18" fill="none" r="16" stroke-dasharray="45, 100" stroke-width="4"></circle>
+<circle class="stroke-primary/60" cx="18" cy="18" fill="none" r="16" stroke-dasharray="30, 100" stroke-dashoffset="-45" stroke-width="4"></circle>
+<circle class="stroke-primary/30" cx="18" cy="18" fill="none" r="16" stroke-dasharray="25, 100" stroke-dashoffset="-75" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-[10px] text-slate-500 font-medium">Total</span>
+<span class="text-xs font-bold">R$ 1,8k</span>
+</div>
+</div>
+<!-- Legend -->
+<div class="flex flex-col gap-3 flex-1">
+<div class="flex items-center gap-2">
+<div class="size-3 rounded-full bg-primary"></div>
+<div class="flex-1">
+<p class="text-xs font-medium">Alimentação</p>
+<p class="text-[10px] text-slate-500">45% • R$ 829,00</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="size-3 rounded-full bg-primary/60"></div>
+<div class="flex-1">
+<p class="text-xs font-medium">Transporte</p>
+<p class="text-[10px] text-slate-500">30% • R$ 552,00</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="size-3 rounded-full bg-primary/30"></div>
+<div class="flex-1">
+<p class="text-xs font-medium">Lazer</p>
+<p class="text-[10px] text-slate-500">25% • R$ 461,50</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Transactions -->
+<section class="mt-8 pb-4">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold">Últimas Transações</h3>
+<button class="text-xs font-bold text-primary hover:underline">Ver tudo</button>
+</div>
+<div class="space-y-3">
+<!-- Transaction Item 1 -->
+<div class="flex items-center justify-between p-4 bg-white dark:bg-primary/5 border border-primary/5 rounded-xl hover:border-primary/20 transition-colors">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">shopping_cart</span>
+</div>
+<div>
+<p class="text-sm font-bold">Supermercado</p>
+<p class="text-xs text-slate-500">Hoje, 14:20</p>
+</div>
+</div>
+<p class="text-sm font-bold text-red-600">- R$ 150,00</p>
+</div>
+<!-- Transaction Item 2 -->
+<div class="flex items-center justify-between p-4 bg-white dark:bg-primary/5 border border-primary/5 rounded-xl hover:border-primary/20 transition-colors">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">local_gas_station</span>
+</div>
+<div>
+<p class="text-sm font-bold">Posto de Gasolina</p>
+<p class="text-xs text-slate-500">Ontem, 18:45</p>
+</div>
+</div>
+<p class="text-sm font-bold text-red-600">- R$ 200,00</p>
+</div>
+<!-- Transaction Item 3 (Bonus) -->
+<div class="flex items-center justify-between p-4 bg-white dark:bg-primary/5 border border-primary/5 rounded-xl hover:border-primary/20 transition-colors">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-lg bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-700">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div>
+<p class="text-sm font-bold">Salário Mensal</p>
+<p class="text-xs text-slate-500">05 Set, 08:00</p>
+</div>
+</div>
+<p class="text-sm font-bold text-green-600">+ R$ 4.500,00</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-t border-primary/10 pb-6 pt-3 px-4 shadow-2xl">
+<div class="flex items-center justify-between max-w-md mx-auto">
+<a class="flex flex-col items-center gap-1 group text-primary" href="#">
+<span class="material-symbols-outlined text-[28px] fill-[1]">home</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Início</span>
+</a>
+<a class="flex flex-col items-center gap-1 group text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[28px]">description</span>
+<span class="text-[10px] font-medium uppercase tracking-tighter">Extrato</span>
+</a>
+<a class="flex flex-col items-center gap-1 group text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[28px]">credit_card</span>
+<span class="text-[10px] font-medium uppercase tracking-tighter">Cartões</span>
+</a>
+<a class="flex flex-col items-center gap-1 group text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[28px]">person</span>
+<span class="text-[10px] font-medium uppercase tracking-tighter">Perfil</span>
+</a>
+</div>
+</nav>
+</body>
+
+</html>
